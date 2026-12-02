@@ -69,57 +69,6 @@ And import its default NixOS module:
 
 The package defaults to the WFAS revision pinned by this flake.
 
-## Binary cache
-
-Pre-built packages are published to a Nix binary cache backed by GitHub Pages and GitHub Releases. Using the binary cache avoids rebuilding WFAS and its Gradle dependencies locally when a matching build is available.
-
-### Flake configuration
-
-Add the cache to your flake's `nixConfig`:
-
-```nix
-{
-  nixConfig = {
-    extra-substituters = [
-      "https://ishaan-datta.github.io/wfas-nix/"
-    ];
-
-    extra-trusted-public-keys = [
-      "wfas-nix-2:C4etqRLF4scZdSnrwf3UvQUxdZE9nLQwqwafdtU/Fx8="
-    ];
-  };
-}
-```
-
-Nix may prompt you to accept these flake-provided configuration options the first time you use the flake.
-
-### NixOS configuration
-
-To configure the cache system-wide on NixOS:
-
-```nix
-{
-  nix.settings = {
-    extra-substituters = [
-      "https://ishaan-datta.github.io/wfas-nix/"
-    ];
-
-    extra-trusted-public-keys = [
-      "wfas-nix-2:C4etqRLF4scZdSnrwf3UvQUxdZE9nLQwqwafdtU/Fx8="
-    ];
-  };
-}
-```
-
-After rebuilding your system, Nix will automatically use the cache whenever a matching store path is available. You can also test the cache without changing your system configuration:
-
-```sh
-nix build github:Ishaan-Datta/wfas-nix \
-  --option extra-substituters https://ishaan-datta.github.io/wfas-nix/ \
-  --option extra-trusted-public-keys \
-    'wfas-nix-2:C4etqRLF4scZdSnrwf3UvQUxdZE9nLQwqwafdtU/Fx8='
-```
-
 ## Updating
 
 ```bash
